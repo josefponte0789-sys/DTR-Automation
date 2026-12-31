@@ -220,7 +220,7 @@ root = Tk()
 root.geometry('250x280')
 root.attributes('-topmost', True)
 
-Label(root, text='Time Attendance Automator', font=('Comfortaa', 10, 'bold')).pack(pady=10)
+Label(root, text='Time Attendance Automator by J.R. Ponte', font=('Comfortaa', 10, 'bold')).pack(pady=10)
 
 Button(root, text='Start Automation', command=start_script).pack(pady=5)
 Button(root, text='Stop Automation',  command=stop_script).pack(pady=5)
