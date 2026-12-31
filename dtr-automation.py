@@ -27,6 +27,9 @@ running = False
 def pick_date():
     return pyautogui.prompt(text='Pick a Date (YYYY-MM-DD)', title='Date Picker', default='')
 
+def school_id():
+    return pyautogui.prompt(text='School ID?', title="Schol ID", default = '')
+
 
 def find_and_click(image, confidence=0.8, retries=1):
     """Locate an image on screen and click it. Returns the center point or None."""
@@ -39,15 +42,17 @@ def find_and_click(image, confidence=0.8, retries=1):
     return None
 
 
+
 def navigate_to_search():
     """Navigate to the time attendance search page and return when the search bar is ready."""
     find_and_click('work-timeattendance.PNG', confidence=0.7)
+    set_school_id = school_id() 
     time.sleep(2.5)
 
     find_and_click('schoolname.PNG', confidence=0.8)
     time.sleep(1.5)
 
-    pyautogui.write('10000')
+    pyautogui.write(set_school_id)
     time.sleep(2.5)
     pyautogui.press('Enter')
     time.sleep(10.5)
